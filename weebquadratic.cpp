@@ -26,6 +26,36 @@ struct Generate {
     // generate c (offset) for quadratic function 
     std::uniform_real_distribution<float> offset{0,1};
 };
+void quadricgen(
+    int height,int width,std::vector<Rgb>& img, Generate& gen, Rgb color
+)
+{
+    float a = gen.coef(gen.rng);
+    float b = gen.coef(gen.rng);
+    float c = gen.offset(gen.rng);
+    // DRAWING THE QUADRATIC FUNCTIONNN CURVES(THEY BE CURVY LIKE WAIFU)
+    float u;
+    int prev = c*height;
+    // loop for x columns
+    for(int x = 0; x<width;x++){
+        // f(u)
+        u = x/static_cast<float>(width);
+        // function value
+        int y = (a*(u*u) + b*u + c)*height;
+        // fix gaps between rows
+        int hi = std::min(height - 1, std::max(prev, y));
+        int lo = std::max(0, std::min(prev, y));
+        prev = y;
+        // set img vector at idx to color
+        for(int g =lo;g<=hi;g++){
+            //get img index
+            int idx = x+g*width;
+            img[idx] = color;
+        }
+    }
+
+}
+
 
 int main(int argc, char *argv[]){
     Generate gen;
@@ -36,31 +66,7 @@ int main(int argc, char *argv[]){
 
     //quadratic function stuff f(u) = a*u^2 + b*u + c
     for(int i =0;i<10;i++){
-
-    float a = gen.coef(gen.rng);
-    float b = gen.coef(gen.rng);
-    float c = gen.offset(gen.rng);
-    
-    // DRAWING THE QUADRATIC FUNCTIONNN CURVES(THEY BE CURVY LIKE WAIFU)
-    float u;
-    int prev = c*size.height;
-    // loop for x columns
-    for(int x = 0; x<size.width;x++){
-        // f(u)
-        u = x/static_cast<float>(size.width);
-        // function value
-        int y = (a*(u*u) + b*u + c)*size.height;
-        // fix gaps between rows
-        int hi = std::min(size.height - 1, std::max(prev, y));
-        int lo = std::max(0, std::min(prev, y));
-        prev = y;
-        // set img vector at idx to color
-        for(int g =lo;g<=hi;g++){
-            //get img index
-            int idx = x+g*size.width;
-            img[idx] = color;
-        }
-    }
+        quadricgen(size.height,size.width,img,gen,color);
     }
     std::string nameid = std::to_string(gen.id(gen.rng));
     std::string name;
