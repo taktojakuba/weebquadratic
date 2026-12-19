@@ -40,7 +40,7 @@ save in specified path
 ```
 weebquadratic /your/path/to/output.png
 ```
-# you can mix arguments thogheter
+### you can mix arguments thogheter
 save with random filename with filled mode
 ```
 weebquadratic fill random
