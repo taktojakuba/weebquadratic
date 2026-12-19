@@ -2,7 +2,8 @@
 
 Abstract wallpaper generator written in C++. Each run produces a new 1920×1080 image made of random quadratic curves.
 
-![Example wallpaper](wallpaper.png)
+![Example wallpaper](wallpaper582.png)
+![Example wallpaper](wallpaper852.png)
 
 ## How it works
 
