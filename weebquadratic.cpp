@@ -25,6 +25,8 @@ struct Generate {
     std::uniform_int_distribution<int> id{1, 1000};
     // generate c (offset) for quadratic function 
     std::uniform_real_distribution<float> offset{0,1};
+    // offset for fill (starts supper low just like me)
+    std::uniform_real_distribution<float> offset_fll{0.8,1};
 };
 void quadricgen(
     int height,int width,std::vector<Rgb>& img, Generate& gen, Rgb color
@@ -61,7 +63,7 @@ void quadricgen_fill(
 {
     float a = gen.coef(gen.rng);
     float b = gen.coef(gen.rng);
-    float c = gen.offset(gen.rng);
+    float c = gen.offset_fll(gen.rng);
     // DRAWING THE QUADRATIC FUNCTIONNN CURVES(THEY BE CURVY LIKE WAIFU)
     float u;
     // loop for x columns
