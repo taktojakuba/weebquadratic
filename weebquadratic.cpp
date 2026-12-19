@@ -55,6 +55,32 @@ void quadricgen(
     }
 
 }
+void quadricgen_fill(
+    int height,int width,std::vector<Rgb>& img, Generate& gen, Rgb color
+)
+{
+    float a = gen.coef(gen.rng);
+    float b = gen.coef(gen.rng);
+    float c = gen.offset(gen.rng);
+    // DRAWING THE QUADRATIC FUNCTIONNN CURVES(THEY BE CURVY LIKE WAIFU)
+    float u;
+    // loop for x columns
+    for(int x = 0; x<width;x++){
+        // f(u)
+        u = x/static_cast<float>(width);
+        // function value
+        int y = (a*(u*u) + b*u + c)*height;
+        int hi = height-1;
+        int lo = std::max(0,y+1);
+        // set img vector at idx to color
+        for(int g =lo;g<=hi;g++){
+            //get img index
+            int idx = x+g*width;
+            img[idx] = color;
+        }
+    }
+
+}
 
 int main(int argc, char *argv[]){
     Generate gen;
@@ -63,16 +89,18 @@ int main(int argc, char *argv[]){
     Rgb color{176,139,214};
     std::vector<Rgb> img((size.width*size.height),bg);
     std::string nameid = std::to_string(gen.id(gen.rng));
-    std::string name;
-    
-    if(argc>1)
-    {
-        if(std::string(argv[1])=="random") name = "wallpaper"+nameid+".png";
-        if(!(std::string(argv[1])=="random")) name = std::string(argv[1]);
+    std::string name = "wallpaper.png";
+
+    bool fill = false;
+    for(int i = 1; i < argc; i++){
+        std::string arg = argv[i];
+        if(arg == "fill") fill = true;
+        else if(arg == "random") name = "wallpaper" + nameid + ".png";
+        else name = arg;
     }
-    else name = "wallpaper.png";
     for(int i =0;i<10;i++){
-        quadricgen(size.height,size.width,img,gen,color);
+        if(fill) quadricgen_fill(size.height,size.width,img,gen,color);
+        else quadricgen(size.height,size.width,img,gen,color);
     }
     stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
     return 0;
