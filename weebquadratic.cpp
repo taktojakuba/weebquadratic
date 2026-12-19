@@ -8,41 +8,40 @@
 #include <string>
 #include "stb_image_write.h"
 
+//struct for img size
+struct Size{
+    int width,height;
+};
+// struct for background color and pixel buffor
+struct Rgb{
+    uint8_t red,green,blue;
+};
+struct Generate {
+    // rng seed 
+    std::mt19937 rng{std::random_device{}()};
+    // generate random float for a,b
+    std::uniform_real_distribution<float> coef{-1, 1};
+    //generate random wallpaper number 
+    std::uniform_int_distribution<int> id{1, 1000};
+    // generate c (offset) for quadratic function 
+    std::uniform_real_distribution<float> offset{0,1};
+};
 
 int main(int argc, char *argv[]){
-    //struct for img size
-    struct Size{
-        int width,height;
-    };
-    // struct for background color and pixel buffor
-    struct Rgb{
-        uint8_t red,green,blue;
-    };
-    // window size 
+    Generate gen;
     Size size{1920,1080};
-    // background color default color of pixel for pixel buffor
     Rgb bg{11,14,20};
-    //pixel buffor for im 
+    Rgb color{176,139,214};
     std::vector<Rgb> img((size.width*size.height),bg);
 
     //quadratic function stuff f(u) = a*u^2 + b*u + c
-
-    // declare generation model as rng(bc gamin and gamblin)
-    std::mt19937 rng{std::random_device{}()};
-    // generate a and b for quadratic function random floating point number from -1 to 1
-    std::uniform_real_distribution<float> coef(-1, 1);
-    //generate random wallpaper number 
-    std::uniform_int_distribution<int> id(1, 1000);
-    // generate c (offset) for quadratic function 
-    std::uniform_real_distribution<float> offset(0,1);
     for(int i =0;i<10;i++){
-    // declare a,b,c
-    float a = coef(rng);
-    float b = coef(rng);
-    float c = offset(rng);
+
+    float a = gen.coef(gen.rng);
+    float b = gen.coef(gen.rng);
+    float c = gen.offset(gen.rng);
     
     // DRAWING THE QUADRATIC FUNCTIONNN CURVES(THEY BE CURVY LIKE WAIFU)
-    Rgb color{176,139,214};
     float u;
     int prev = c*size.height;
     // loop for x columns
@@ -63,7 +62,7 @@ int main(int argc, char *argv[]){
         }
     }
     }
-    std::string nameid = std::to_string(id(rng));
+    std::string nameid = std::to_string(gen.id(gen.rng));
     std::string name;
     if(argc>1){
         if(std::string(argv[1])=="random"){
