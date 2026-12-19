@@ -22,13 +22,37 @@ make
 ./weebquadratic
 ```
 
+## ussage
+
+draw single curve and fill everything bellow it
+```
+weebquadratic fill
+```
+draw 10 thin curves
+```
+weebquadratic
+```
+save with random filename
+```
+weebquadratic random
+```
+save in specified path
+```
+weebquadratic /your/path/to/output.png
+```
+# you can mix arguments thogheter
+save with random filename with filled mode
+```
+weebquadratic fill random
+```
+or
+```
+weebquadratic random fill
+
+```
+
 ## Fun stats
 
 - Each run is seeded from `std::random_device`, which allows up to 2^32 (about 4.3 billion) different wallpapers.
 - Seeing every wallpaper at one per second would take about 136 years.
 - Two runs match with a chance of about 1 in 4.3 billion.# weebquadratic
-Abstract wallpaper generator writen in cpp
-how does it work: 
-generates quadratic functions based on height and width
-draws them to pixel buffor
-generates png using stb header
