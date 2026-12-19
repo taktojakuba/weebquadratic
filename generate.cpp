@@ -1,8 +1,12 @@
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+
 #include <vector>
 #include <iostream>
 #include <cstdint>
 #include <random>
 #include <algorithm>
+#include "stb_image_write.h"
+
 
 int main(void){
     //struct for img size
@@ -55,5 +59,6 @@ int main(void){
         }
     }
 
+    stbi_write_png("wallpaper.png",size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
     return 0;
 }
