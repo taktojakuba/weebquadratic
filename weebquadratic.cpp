@@ -9,7 +9,7 @@
 #include "stb_image_write.h"
 
 
-int main(void){
+int main(int argc, char *argv[]){
     //struct for img size
     struct Size{
         int width,height;
@@ -64,7 +64,16 @@ int main(void){
     }
     }
     std::string nameid = std::to_string(id(rng));
-    std::string name = "wallpaper"+nameid+".png";
-    stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
+    std::string name;
+    if(argc>1){
+        if(std::string(argv[1])=="random"){
+            name = "wallpaper"+nameid+".png";
+            stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
+        }
+    }
+    else{
+        name = "wallpaper.png";
+        stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
+    }
     return 0;
 }
