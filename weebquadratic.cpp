@@ -70,6 +70,10 @@ int main(int argc, char *argv[]){
             name = "wallpaper"+nameid+".png";
             stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
         }
+        else{
+            name = std::string(argv[1]);
+            stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
+        }
     }
     else{
         name = "wallpaper.png";
