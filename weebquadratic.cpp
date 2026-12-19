@@ -56,33 +56,24 @@ void quadricgen(
 
 }
 
-
 int main(int argc, char *argv[]){
     Generate gen;
     Size size{1920,1080};
     Rgb bg{11,14,20};
     Rgb color{176,139,214};
     std::vector<Rgb> img((size.width*size.height),bg);
-
-    //quadratic function stuff f(u) = a*u^2 + b*u + c
+    std::string nameid = std::to_string(gen.id(gen.rng));
+    std::string name;
+    
+    if(argc>1)
+    {
+        if(std::string(argv[1])=="random") name = "wallpaper"+nameid+".png";
+        if(!(std::string(argv[1])=="random")) name = std::string(argv[1]);
+    }
+    else name = "wallpaper.png";
     for(int i =0;i<10;i++){
         quadricgen(size.height,size.width,img,gen,color);
     }
-    std::string nameid = std::to_string(gen.id(gen.rng));
-    std::string name;
-    if(argc>1){
-        if(std::string(argv[1])=="random"){
-            name = "wallpaper"+nameid+".png";
-            stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
-        }
-        else{
-            name = std::string(argv[1]);
-            stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
-        }
-    }
-    else{
-        name = "wallpaper.png";
-        stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
-    }
+    stbi_write_png(name.c_str(),size.width, size.height,3,img.data(),sizeof(Rgb)*size.width);
     return 0;
 }
